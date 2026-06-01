@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image to PDF Converter</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="theme-light">
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="ph ph-file-pdf"></i>
+                <h1 data-i18n="app_title">Image to PDF</h1>
+            </div>
+            <div class="header-actions">
+                <button id="lang-toggle" class="icon-btn" aria-label="Toggle Language" title="Toggle Language">
+                    <span class="lang-text">عربي</span>
+                </button>
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme" title="Toggle Theme">
+                    <i class="ph ph-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div id="dropzone" class="dropzone">
+                    <input type="file" id="file-input" multiple accept="image/jpeg, image/png, image/webp" hidden>
+                    <div class="dropzone-content">
+                        <i class="ph ph-upload-simple"></i>
+                        <h2 data-i18n="dropzone_title">Drag & Drop Images Here</h2>
+                        <p data-i18n="dropzone_subtitle">or Click to Browse</p>
+                        <span class="formats">JPG, PNG, WEBP</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Preview Section -->
+            <section id="preview-section" class="preview-section hidden">
+                <div class="section-header">
+                    <h3 data-i18n="preview_title">Selected Images</h3>
+                    <button id="clear-all-btn" class="text-btn danger" data-i18n="clear_all">Clear All</button>
+                </div>
+                <div id="image-grid" class="image-grid">
+                    <!-- Image cards will be injected here by JS -->
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section class="settings-section">
+                <h3 data-i18n="settings_title">PDF Settings</h3>
+                <div class="settings-grid">
+                    <div class="setting-group">
+                        <label data-i18n="orientation">Orientation</label>
+                        <div class="radio-group">
+                            <label class="radio-card">
+                                <input type="radio" name="orientation" value="p" checked>
+                                <span class="card-content">
+                                    <i class="ph ph-file"></i>
+                                    <span data-i18n="portrait">Portrait</span>
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="orientation" value="l">
+                                <span class="card-content">
+                                    <i class="ph ph-file-text" style="transform: rotate(90deg)"></i>
+                                    <span data-i18n="landscape">Landscape</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="setting-group">
+                        <label data-i18n="page_size">Page Size</label>
+                        <select id="page-size-select" class="custom-select">
+                            <option value="a4" data-i18n="size_a4">A4</option>
+                            <option value="letter" data-i18n="size_letter">Letter</option>
+                            <option value="legal" data-i18n="size_legal">Legal</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-group">
+                        <label data-i18n="image_fit">Image Fit</label>
+                        <select id="image-fit-select" class="custom-select">
+                            <option value="fit" data-i18n="fit_page">Fit to Page</option>
+                            <option value="fill" data-i18n="fill_page">Fill Page</option>
+                            <option value="original" data-i18n="original_size">Original Size</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Section -->
+            <section class="action-section">
+                <button id="convert-btn" class="primary-btn" disabled>
+                    <i class="ph ph-magic-wand"></i>
+                    <span data-i18n="convert_btn">Convert to PDF</span>
+                </button>
+                <div id="progress-container" class="progress-container hidden">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <span id="progress-text" class="progress-text">0%</span>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notifications Area -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <!-- SortableJS for drag & drop reordering -->
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    <!-- jsPDF for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
